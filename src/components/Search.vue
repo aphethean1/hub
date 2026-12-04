@@ -59,12 +59,13 @@
             "
           >
             <g-link
-              :to="plugin.node.path.split('--')[0]"
+              :to="plugin.node.path.split('--')[0].replace(/\/?$/, '/')"
               class="grid w-full h-full grid-cols-12 bg-white rounded align-self-center hover:bg-slate-200"
             >
               <div class="grid h-full col-span-3 p-4 place-items-center">
                 <g-image
                   v-if="plugin.node.logo_url"
+                  :alt="`${plugin.node.label} logo`"
                   :src="
                     require(`!!assets-loader?width=75!@logos/${plugin.node.logo_url.replace(
                       '/assets/logos/',
